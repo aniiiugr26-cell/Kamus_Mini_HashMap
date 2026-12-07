@@ -34,28 +34,28 @@ Aplikasi desktop berbasis Java Swing (`javax.swing`) untuk menerjemahkan kosakat
 ## Dokumentasi Screenshot & Penjelasan Alur Pengujian
 
 ### 1. Tampilan Utama Aplikasi
-![Tampilan Utama](1-tampilan-awal.png)
+![Tampilan Utama](1-Tampilan%20Awal.png)
 **Penjelasan:** Gambar di atas menunjukkan kondisi awal saat program dijalankan. Antarmuka terbagi menjadi dua bagian utama: panel kiri sebagai area penerjemahan (pemilih arah bahasa, kotak input kata, kotak hasil terjemahan, tombol aksi, serta riwayat pencarian) dan panel kanan sebagai katalog yang memuat **100 kosakata aktif** terurut abjad dari A sampai Z.
 
-### 2. Pengujian Pop-up Tambah Kosakata Baru
-![Pop-up Tambah Kosakata](2-tambah-kata.png)
-**Penjelasan:** Pengguna menekan tombol **+ Tambah Kata** sehingga muncul kotak dialog **Tambah Kosakata Baru**. Pada pengujian ini, pengguna memasukkan kata Bahasa Inggris `"lazy"` beserta artinya `"malas"`, lalu menekan tombol **OK** untuk menyimpannya ke dalam struktur `HashMap`.
-
-### 3. Hasil Penambahan Kosakata (Katalog Bertambah Menjadi 101)
-![Jumlah Kosakata Bertambah](3-hasil-tambah-kata.png)
-**Penjelasan:** Setelah kosakata `"lazy ⇄ malas"` berhasil ditambahkan, program menyimpannya ke kedua `HashMap` secara dua arah (`kamusEnId` dan `kamusIdEn`). Indikator jumlah pada bagian *header* kanan atas serta keterangan di bawah tabel langsung terpembarui secara otomatis dari 100 menjadi **101 Kosakata Aktif**.
-
-### 4. Pengujian Terjemahan Inggris ke Indonesia & Riwayat Pencarian
-![Terjemahan Inggris ke Indonesia](4-terjemah-en-id.png)
+### 2. Pengujian Terjemahan Inggris ke Indonesia & Riwayat Pencarian
+![Hasil Terjemahan](2-Terjemahan.png)
 **Penjelasan:** Pengguna memasukkan kata `"book"` pada kolom input Bahasa Inggris dan menekan tombol **Terjemahkan Sekarang** (atau tombol `Enter`). Program mengambil nilai dari `kamusEnId.get("book")` dan langsung menampilkan arti `"buku"` pada kotak hasil terjemahan, sekaligus mencatat kata `"book"` sebagai tombol pintas pada bagian **Riwayat** di bawah.
 
-### 5. Pengujian Fitur Tukar Arah (Indonesia ke Inggris)
-![Terjemahan Indonesia ke Inggris](5-terjemah-id-en.png)
-**Penjelasan:** Setelah menekan tombol **⇄ Tukar Arah**, arah terjemahan berbalik dari **BAHASA INDONESIA** ke **BAHASA INGGRIS**. Saat kata `"buku"` diterjemahkan, program memanggil `kamusIdEn.get("buku")` dan menampilkan hasil `"book"`, serta menambahkan `"buku"` ke dalam daftar **Riwayat** pencarian terbaru.
-
-### 6. Pengujian Filter Kata *Real-Time*
-![Filter Kata Real-Time](6-filter-kata.png)
+### 3. Pengujian Filter Kata *Real-Time*
+![Filter Kata Real-Time](3-%20Filter.png)
 **Penjelasan:** Saat pengguna mengetikkan potongan huruf `"lo"` pada kolom **Filter Cepat (Inggris / Indonesia)**, tabel katalog di sebelah kanan langsung menyaring isi `HashMap` secara otomatis tanpa perlu menekan tombol cari dan menampilkan **5 kosakata** yang memuat huruf `"lo"`, yaitu `"close"`, `"long"`, `"look"`, `"love"`, dan `"please"` (`tolong`).
+
+### 4. Pengujian Tambah Kosakata Baru
+![Tambah Kosakata Baru](4-Tambah%20kata.png)
+**Penjelasan:** Pengguna menekan tombol **+ Tambah Kata** lalu memasukkan pasangan kosakata baru (`"lazy"` $\rightarrow$ `"malas"`). Setelah dikonfirmasi, program menyimpannya ke kedua `HashMap` secara dua arah (`kamusEnId` dan `kamusIdEn`) dan memperbarui indikator jumlah kosakata aktif secara otomatis.
+
+### 5. Pengujian Penanganan *Exception* ("Kata tidak ada di kamus")
+![Peringatan Kata Tidak Ditemukan](5-kata%20tidak%20ditemukan.png)
+**Penjelasan:** Ketika pengguna mencoba menerjemahkan kosakata yang belum tersedia di dalam kamus, pemanggilan `get(input)` menghasilkan nilai `null` sehingga program melempar *custom exception* `KataTidakDitemukanException` dan menampilkan kotak dialog peringatan **`"Kata tidak ada di kamus"`** sesuai spesifikasi tugas.
+
+### 6. Pengujian Fitur Tukar Arah (Indonesia ke Inggris)
+![Terjemahan Indonesia ke Inggris](Indonesia-Inggris.png)
+**Penjelasan:** Setelah menekan tombol **⇄ Tukar Arah**, arah terjemahan berbalik dari **BAHASA INDONESIA** ke **BAHASA INGGRIS**. Saat kata `"buku"` diterjemahkan, program memanggil `kamusIdEn.get("buku")` dan menampilkan hasil `"book"`, serta menambahkan `"buku"` ke dalam daftar **Riwayat** pencarian terbaru.
 
 ---
 
